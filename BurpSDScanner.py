@@ -4,7 +4,7 @@ Extract library names and version numbers from a bundled/minified JavaScript fil
 check npm for the latest version, and output a markdown table.
 
 Usage:
-  python3 extract_versions.py [file.js] [--url <script-url>] [--no-check] [--md <out.md>]
+  python3 BurpSDScanner.py [file.js] [--url <script-url>] [--no-check] [--md <out.md>]
 
   --url <url>    The URL the script was served from (used in the Affected URL column).
                  Auto-detected from the file if omitted.
@@ -38,7 +38,7 @@ do_check   = "--no-check" not in args
 if "--no-check" in args:
     args.remove("--no-check")
 
-TARGET = args[0] if args else "Frame.js"
+TARGET = args[0] if args else "scripts.js"
 
 with open(TARGET, "r", encoding="utf-8", errors="ignore") as f:
     raw = f.read()
